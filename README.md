@@ -1,127 +1,94 @@
 # Netflix Movie and TV Show Clustering and Recommendation System
 
-A Machine Learning project that aims to group Netflix Movies and TV Shows using **K-Means Clustering** and build a similarity-based recommendation system.
+A machine learning project that groups Netflix movies and TV shows using K-Means clustering and recommends similar titles based on feature similarity.
 
-## Project Overview
+## Dataset and Technology Stack
 
-The goal of this project is to analyze Netflix Movies and TV Shows, identify similar content using unsupervised machine learning, and eventually recommend similar titles based on a user's selected movie or TV show.
-
-The project uses the Netflix Titles dataset and currently focuses on data loading, data cleaning, and feature engineering.
-
-## Dataset
-
-The project uses the Netflix Titles dataset (`netflix_titles.csv`).
-
-**Dataset Information:**
-- Total records: 8,807
-- Movies: 6,131
-- TV Shows: 2,676
-- Total columns: 12
-
-**Main Dataset Features:**
-- `show_id`
-- `type`
-- `title`
-- `director`
-- `cast`
-- `country`
-- `date_added`
-- `release_year`
-- `rating`
-- `duration`
-- `listed_in`
-- `description`
-
-## Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-
-## Current Implementation
-
-### 1. Data Loading and Cleaning
-
-- Loaded the Netflix dataset using Pandas.
-- Checked the dataset shape and missing values.
-- Identified and corrected rows where movie duration was incorrectly stored in the rating column.
-- Handled missing values in selected text columns.
-- Checked duplicate show IDs and duplicate title-type combinations.
-- Analyzed the distribution of Movies and TV Shows.
-
-### 2. Feature Engineering
-
-**Duration Features**
-- Extracted numerical values from duration strings.
-- Handled missing duration values using the median duration of the corresponding content type.
-- Standardized duration values separately for Movies and TV Shows using Z-score standardization.
-
-**Rating Features**
-- Grouped original Netflix rating categories into:
-  - Kids
-  - Teens
-  - Adults
-  - Other
-- Converted rating groups into numerical dummy variables.
-
-**Genre Features**
-- Split multiple genres into individual labels.
-- Used `MultiLabelBinarizer` to convert genres into binary features.
-- Selected the top 15 most frequent genres.
-
-**Content Type Feature**
-- Converted content type into a binary feature:
-  - Movie = 1
-  - TV Show = 0
-
-### 3. Feature Matrix
-
-Combined the following features into a single numerical feature table:
-
-- Standardized duration (`duration_z`)
-- Content type (`is_movie`)
-- Rating dummy variables
-- Top 15 genre features
-
-**Final Feature Matrix:**
-- Rows: 8,807
-- Columns: 21
-- Missing values: 0
-
-This feature matrix is prepared for the next stage of machine learning.
+- **Dataset:** Kaggle – Netflix Movies and TV Shows (8,807 titles)
+- **Language:** Python
+- **Libraries:** Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn
 
 ## Project Workflow
 
-1. Dataset loading
-2. Data cleaning
-3. Feature engineering
-4. Feature scaling
-5. K-Means clustering
-6. Cluster evaluation and analysis
-7. Similarity calculation
-8. Movie and TV Show recommendations
+1. **Data Cleaning:** Handled missing values and corrected 3 records where duration was incorrectly stored in the rating column.
+2. **Feature Engineering:** Extracted duration, standardized duration separately for Movies and TV Shows, encoded content type and maturity rating groups, and selected the 15 most frequent genres.
+3. **Dimensionality Reduction:** Applied Principal Component Analysis (PCA), reducing 21 features to 10 components while retaining 88.1% of the variance.
+4. **Clustering:** Applied K-Means and evaluated K values from 2 to 11 using the Elbow Method and Silhouette Score. Selected K = 8 for the final experiment.
+5. **Recommendation:** Finds titles in the same cluster and recommends the five nearest titles using Euclidean distance in PCA feature space.
 
-## Project Status
+## Results
 
-**Completed:**
-- Dataset loading
-- Data quality checking and cleaning
-- Missing value handling
-- Duration feature extraction
-- Duration standardization by content type
-- Rating feature grouping
-- Genre encoding
-- Content type encoding
-- Feature matrix creation
+### Model Evaluation
 
-**Upcoming:**
-- Feature scaling
-- K-Means clustering
-- Cluster evaluation
-- Similarity-based recommendation system
+- Number of clusters: 8
+- PCA components: 10
+- Variance retained: 88.1%
+- Silhouette score at K = 8: 0.275
+
+### Clustering Visualizations
+
+**Elbow and Silhouette Analysis**
+
+![Elbow and Silhouette](elbow_silhouette.png)
+
+**K-Means Cluster Visualization**
+
+![Netflix Clusters](clusters_scatter.png)
+
+### Cluster Interpretation
+
+| Cluster | Size | Cluster Name |
+|---|---:|---|
+| 0 | 2,109 | Teen International Movies |
+| 1 | 1,086 | Adult TV Dramas and Crime |
+| 2 | 587 | Kids' TV and Short Content |
+| 3 | 941 | Teen TV Shows |
+| 4 | 1,357 | Adult Movies – Comedy and Documentaries |
+| 5 | 865 | Mixed-Rating Movies and Documentaries |
+| 6 | 682 | Teen-Oriented Mixed Content |
+| 7 | 1,180 | Adult Drama and Independent Movies |
+
+### Recommendation Example
+
+**Input title:** Narcos
+
+**Recommended titles:**
+1. StartUp
+2. Marvel's Jessica Jones
+3. The Sinner
+4. Ozark
+5. Designated Survivor
+
+## Limitations
+
+- The silhouette score (0.275) indicates that some clusters overlap.
+- Maturity rating features have a strong influence on cluster formation.
+- Recommendations depend on the selected features and clustering results.
+- The system currently uses structured metadata rather than detailed plot descriptions.
+
+## Future Improvements
+
+- Apply TF-IDF to Netflix descriptions to capture plot similarity.
+- Experiment with other clustering algorithms such as DBSCAN.
+- Build a recommendation API using FastAPI or Flask.
+- Explore different feature combinations to improve recommendation quality.
+
+## How to Run
+
+1. Clone this repository.
+2. Create and activate a Python virtual environment.
+3. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Run the project:
+
+   ```bash
+   python main.py
+   ```
 
 ## Author
 
-Asmi Pandey
+**Asmi Pandey**

@@ -8,6 +8,8 @@ from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
+pd.set_option("display.max_colwidth", None)
+
 CSV = "netflix_titles.csv"
 N_GENRES = 15      # number of top genres to use
 K = 8              # final number of clusters (change after looking at the elbow/silhouette)
