@@ -10,7 +10,7 @@ from sklearn.metrics import silhouette_score
 
 CSV = "netflix_titles.csv"
 N_GENRES = 15      # number of top genres to use
-K = 7              # final number of clusters (change after looking at the elbow/silhouette)
+K = 8              # final number of clusters (change after looking at the elbow/silhouette)
 
 RATING_MAP = {
     "G": "Kids", "TV-Y": "Kids", "TV-G": "Kids", "TV-Y7": "Kids", "TV-Y7-FV": "Kids",
@@ -128,8 +128,9 @@ def recommend(df, X, title, n=5):
         return f"'{title}' not found"
     idx = matches[0]
     same = df.index[df["cluster"] == df.loc[idx, "cluster"]]
+    same = same[same != idx]                       # remove the searched show itself
     d = np.linalg.norm(X[same] - X[idx], axis=1)
-    nearest = same[np.argsort(d)[1:n + 1]]          # skip the show itself
+    nearest = same[np.argsort(d)[:n]]
     return df.loc[nearest, ["title", "type", "listed_in"]]
 
 
